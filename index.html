@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motif Koltuk Yıkama</title>
+<meta name="claude:search" content="Motif Koltuk Yıkama için tek sayfalık tanıtım web sitesi. Ziyaretçi logoyu ve reklam görsellerini görür, tek dokunuşla arar, Instagram ya da Facebook sayfasına gider veya randevu formunu doldurup WhatsApp mesajı hazırlar. Lacivert ve mavi tonlarda, beyaz zeminli, buharlı yerinde koltuk ve yatak yıkama firması için açılış sayfası.">
+<meta name="description" content="Motif Koltuk Yıkama – Van'da yerinde buharlı koltuk, yatak ve araç koltuğu yıkama. Leke ve koku giderme, hızlı kuruma. Randevu: 0 536 606 65 88">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1430);--ink:light-dark(#0f1b3d,#eaf0fb);--soft:light-dark(#46557a,#a9b7d6);--navy:#13285f;--blue:#1f5fc4;--sky:#8fd3ff;--tint:light-dark(#eef4fd,#111f45);--line:light-dark(#d6e1f3,#24366a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:12px}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;box-shadow:0 2px 12px #0003}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:48px;height:48px;border-radius:50%;background:#fff}
+.logo b{font:900 22px Montserrat,sans-serif;letter-spacing:1px}
+.logo small{display:block;font-size:11px;letter-spacing:3px;color:#c9d8f5;line-height:1}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:#d7e2f7}
+nav a:hover{background:#ffffff1a;color:#fff}
+@media(max-width:1000px){nav{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:Inter,sans-serif}
+.btn svg{flex:none}
+.b1{background:var(--sky);color:#0a1a44}.b1:hover{background:#b5e3ff}
+.b2{background:#fff;color:var(--navy)}.b2:hover{background:#e7f0fd}
+.b3{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff99}.b3:hover{background:#ffffff1a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{background:linear-gradient(var(--navy),var(--navy));color:#fff;padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff1a;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;color:#d7e2f7;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.6vw,62px);font-weight:900}
+.hero h1 span{color:var(--sky)}
+.hero p{font-size:19px;color:#d7e2f7;margin:18px 0 28px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.shot{position:relative}
+.shot img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 20px 50px #0007}
+.shot .seal{position:absolute;left:-18px;bottom:-22px;width:120px;height:120px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 8px 24px #0005}
+@media(max-width:600px){.shot .seal{width:90px;height:90px;left:8px;bottom:-18px}}
+.strip{background:var(--blue);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding-block:20px}
+.strip div{display:flex;align-items:center;gap:12px;font-weight:600}
+section{padding:72px 0}
+.lead{color:var(--soft);font-size:18px;max-width:42em;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--tint);border-radius:16px;padding:24px}
+.card h3{font-size:18px;margin:14px 0 6px}
+.card p{color:var(--soft)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600}
+.gal{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}}
+.gal button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0f1b3d33}
+.gal img{width:100%;height:auto;transition:transform .3s}
+.gal button:hover img{transform:scale(1.02)}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1000px)}
+dialog::backdrop{background:#000c}
+dialog img{max-height:86vh;width:auto;border-radius:12px;margin:0 auto}
+dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0f1b3d;font-size:24px;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.step{display:flex;gap:16px}
+.step i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font:800 22px Montserrat,sans-serif;display:grid;place-items:center;font-style:normal}
+.step h3{font-size:18px;margin:4px 0 6px}.step p{color:var(--soft)}
+.alt{background:var(--tint)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media(max-width:880px){.book{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;gap:12px;margin-top:24px}
+.contact a{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:600;font-size:17px}
+.contact a:hover{border-color:var(--blue)}
+.contact small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+form{background:var(--bg);border-radius:18px;padding:26px;border:2px solid var(--line);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.note{font-size:14px;color:var(--soft)}
+#out{display:none;gap:12px}
+#out.on{display:grid}
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{font-weight:600;font-size:18px;cursor:pointer;min-height:32px}
+details p{color:var(--soft);margin-top:10px;max-width:60em}
+footer{background:var(--navy);color:#d7e2f7;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .soc{display:flex;gap:10px}
+footer .soc a{width:44px;height:44px;border-radius:12px;background:#ffffff1a;display:grid;place-items:center}
+footer .soc a:hover{background:#ffffff33}
+footer a{color:#fff;font-weight:600}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;width:60px;height:60px;border-radius:50%;background:var(--sky);color:#0a1a44;display:grid;place-items:center;box-shadow:0 6px 20px #0006}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Motif Koltuk Yıkama, başa dön">
+      <img src="img/logo.jpg" alt="" width="48" height="48">
+      <span><b>MOTİF</b><small>KOLTUK YIKAMA</small></span>
+    </a>
+    <nav aria-label="Bölümler">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#randevu">Randevu</a>
+      <a href="#sss">Sorular</a>
+    </nav>
+    <a class="btn b1" href="tel:+905366066588">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+      0 536 606 65 88
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Van ve çevresi · Yerinde hizmet
+      </span>
+      <h1>Koltuk ve yatak yıkamada <span>temizliğin adı.</span></h1>
+      <p>Buharlı ve profesyonel makinemizle koltuk, yatak ve araç koltuklarınızı evinizde, yerinde, derinlemesine temizliyoruz. Leke, koku ve akarlardan arınmış, sağlıklı bir yaşam.</p>
+      <div class="cta">
+        <a class="btn b1" href="tel:+905366066588">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+          Hemen ara
+        </a>
+        <a class="btn b2" href="https://wa.me/905366066588?text=Merhaba%2C%20koltuk%20y%C4%B1kama%20i%C3%A7in%20fiyat%20almak%20istiyorum." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
+          WhatsApp'tan yaz
+        </a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="img/reklam2.jpg" alt="Motif Koltuk Yıkama ekibinden bir çalışan, buharlı makineyle bej bir koltuğu yerinde yıkıyor; koltuğun yıkanan yarısı tertemiz" width="526" height="526">
+      <img class="seal" src="img/logo.jpg" alt="Motif Koltuk Yıkama logosu" width="120" height="120">
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap" id="strip"></div>
+</div>
+
+<section id="hizmetler">
+  <div class="wrap">
+    <h2>Neden Motif?</h2>
+    <p class="lead">Koltuğunuz evinizden çıkmadan, buharın gücüyle derinlemesine ve hijyenik temizlik.</p>
+    <div class="grid" id="why"></div>
+    <h2 style="margin-top:56px">Hizmetlerimiz</h2>
+    <p class="lead">Kumaş döşemeli her eşyanız için yerinde yıkama.</p>
+    <div class="chips" id="svc"></div>
+  </div>
+</section>
+
+<section id="galeri" class="alt">
+  <div class="wrap">
+    <h2>Galeri</h2>
+    <p class="lead">Daha fazla önce/sonra fotoğrafı için Instagram ve Facebook sayfalarımızı takip edin.</p>
+    <div class="gal">
+      <button type="button" data-src="img/reklam1.jpg" data-alt="Motif koltuk ve yatak yıkama tanıtım görseli: eldivenli eller buharlı makineyle koltuk ve araç koltuğu yıkıyor, önde turuncu yıkama makinesi"><img src="img/reklam1.jpg" alt="Motif koltuk ve yatak yıkama tanıtım görseli: buharlı makineyle koltuk ve araç koltuğu yıkama" width="960" height="639" loading="lazy"></button>
+      <button type="button" data-src="img/reklam2.jpg" data-alt="Motif çalışanı salonda bej koltuğu yerinde yıkıyor"><img src="img/reklam2.jpg" alt="Motif çalışanı salonda bej koltuğu yerinde yıkıyor" width="526" height="526" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+<dialog id="dlg" aria-label="Büyük görsel"><button type="button" id="dlgx" aria-label="Kapat">×</button><img id="dlgimg" src="" alt=""></dialog>
+
+<section id="nasil">
+  <div class="wrap">
+    <h2>3 adımda tertemiz koltuk</h2>
+    <p class="lead">Randevudan temiz koltuğa kadar her şey kolay.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section id="randevu" class="alt">
+  <div class="wrap book">
+    <div>
+      <h2>Randevu ve fiyat alın</h2>
+      <p class="lead" style="margin-bottom:0">Formu doldurun, bilgileriniz hazır bir WhatsApp mesajına dönüşsün. Koltuğunuzun fotoğrafını da eklerseniz fiyatı hızlıca söyleyelim.</p>
+      <div class="contact">
+        <a href="tel:+905366066588">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+          <span>0 536 606 65 88<small>Arayın, hemen konuşalım</small></span>
+        </a>
+        <a href="https://www.instagram.com/motif.koltuk.yikama/" target="_blank" rel="noopener">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+          <span>@motif.koltuk.yikama<small>Instagram'da takip edin</small></span>
+        </a>
+        <a href="https://www.facebook.com/p/motif-koltuk-y%C4%B1kama-van-61590445898466/" target="_blank" rel="noopener">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg>
+          <span>Motif Koltuk Yıkama Van<small>Facebook sayfamız</small></span>
+        </a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="two">
+        <label for="ad">Adınız<input id="ad" name="ad" autocomplete="name" required></label>
+        <label for="semt">Semt / mahalle<input id="semt" name="semt" autocomplete="address-level2"></label>
+      </div>
+      <div class="two">
+        <label for="tur">Ne yıkanacak?
+          <select id="tur" name="tur">
+            <option>Koltuk takımı</option><option>Köşe koltuk</option><option>Yatak</option><option>Sandalye</option><option>Berjer</option><option>Araç koltuğu</option><option>Diğer</option>
+          </select>
+        </label>
+        <label for="gun">Tercih ettiğiniz gün<input id="gun" name="gun" type="date"></label>
+      </div>
+      <label for="not">Not (adet, leke durumu vb.)<textarea id="not" name="not"></textarea></label>
+      <button class="btn b1" type="submit" style="background:var(--navy);color:#fff">Mesajı hazırla</button>
+      <p class="note" id="err" role="alert"></p>
+      <div id="out" aria-live="polite">
+        <p class="note">Mesajınız hazır. Aşağıdaki butona dokunun, WhatsApp'ta açılsın ve gönderin.</p>
+        <a class="btn b1" id="wa" href="#" target="_blank" rel="noopener">WhatsApp'ta gönder</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="wrap">
+    <h2>Sık sorulan sorular</h2>
+    <div id="faq" style="margin-top:20px"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="img/logo.jpg" alt="" width="56" height="56" style="border-radius:50%;background:#fff">
+      <div><b style="font:900 20px Montserrat,sans-serif;color:#fff">MOTİF</b> Koltuk Yıkama<br>Van · <a href="tel:+905366066588">0 536 606 65 88</a></div>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/motif.koltuk.yikama/" target="_blank" rel="noopener" aria-label="Instagram: motif.koltuk.yikama">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#fff"/></svg>
+      </a>
+      <a href="https://www.facebook.com/p/motif-koltuk-y%C4%B1kama-van-61590445898466/" target="_blank" rel="noopener" aria-label="Facebook: Motif Koltuk Yıkama Van">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg>
+      </a>
+      <a href="https://wa.me/905366066588" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<a class="float" href="tel:+905366066588" aria-label="Motif Koltuk Yıkama'yı ara">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+</a>
+
+<script>
+{
+  const ic = {
+    steam: '<path d="M8 4c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4M16 4c-1 1.5 1 2.5 0 4"/><rect x="4" y="11" width="16" height="9" rx="2"/>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    drop: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>',
+    shield: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    car: '<path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16"/><rect x="3" y="16" width="18" height="3" rx="1"/>',
+    team: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5 5"/>'
+  };
+  const svg = (k, c = '#8fd3ff', s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+  const $ = id => document.getElementById(id);
+  $('strip').innerHTML = [['steam', 'Buharlı hijyen'], ['home', 'Yerinde yıkama'], ['team', 'Profesyonel ekip'], ['clock', 'Aynı gün hizmet']]
+    .map(([i, t]) => `<div>${svg(i, '#ffffff', 26)}${t}</div>`).join('');
+  const why = [
+    ['steam', 'Buharın gücüyle dezenfeksiyon', 'Kir, toz, leke, bakteri ve akarlara karşı derinlemesine temizlik.'],
+    ['drop', 'Leke ve koku giderme', 'Çay, kahve, evcil hayvan ve ter izleri; kötü kokular ortadan kalkar.'],
+    ['shield', 'Hijyenik ve sağlıklı', 'Alerjenlerden arınmış koltuklar, sağlıklı bir ev.'],
+    ['car', 'Araç içi detaylı temizlik', 'Araç koltukları, tavan ve paspaslar buhar gücüyle yenilenir.'],
+    ['home', 'Yerinde yıkama', 'Koltuğunuz evinizden çıkmaz; taşıma ve bekleme derdi yok.'],
+    ['clock', 'Hızlı kuruma', 'Güçlü vakumla kısa sürede kullanıma hazır.']
+  ];
+  $('why').innerHTML = why.map(([i, t, d]) => `<div class="card"><div class="ico">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('svc').innerHTML = ['Koltuk takımı', 'Köşe koltuk', 'Yatak', 'Sandalye', 'Berjer', 'Araç koltuğu'].map(s => `<span>${s}</span>`).join('');
+  const steps = [
+    ['Arayın veya yazın', 'Ne yıkanacağını söyleyin, size uygun günü birlikte belirleyelim.'],
+    ['Kapınıza gelelim', 'Buharlı profesyonel makinemizle koltuklarınızı yerinde yıkıyoruz.'],
+    ['Keyfini çıkarın', 'Lekesiz, kokusuz ve hijyenik koltuklar; kısa sürede kullanıma hazır.']
+  ];
+  $('steps').innerHTML = steps.map(([t, d], i) => `<div class="step"><i>${i + 1}</i><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+  const faq = [
+    ['Koltuklar ne kadar sürede kurur?', 'Güçlü vakumla suyun büyük kısmını geri çekiyoruz; ortamın havalandırmasına göre koltuklar genellikle aynı gün kullanıma hazır olur.'],
+    ['Yerinde yıkama için ne hazırlamam gerekir?', 'Koltuğun çevresini biraz açmanız ve bir elektrik prizi yeterli. Gerisini biz hallediyoruz.'],
+    ['Fiyatı nasıl öğrenebilirim?', 'Bizi arayın ya da WhatsApp\'tan koltuğunuzun fotoğrafını gönderin; adet ve türe göre hemen fiyat verelim.'],
+    ['Hangi bölgelere hizmet veriyorsunuz?', 'Van ve çevresine hizmet veriyoruz. Semtinizi telefonda veya mesajda belirtmeniz yeterli.']
+  ];
+  $('faq').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  const dlg = $('dlg'), di = $('dlgimg');
+  document.querySelectorAll('.gal button').forEach(b => b.addEventListener('click', () => {
+    di.src = b.dataset.src; di.alt = b.dataset.alt;
+    if (dlg.showModal) dlg.showModal();
+  }));
+  $('dlgx').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  const f = $('f'), out = $('out'), err = $('err');
+  const val = id => $(id).value.trim();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!val('ad')) { err.textContent = 'Lütfen adınızı yazın.'; $('ad').focus(); return; }
+    err.textContent = '';
+    let g = val('gun');
+    if (g) { const [y, m, d] = g.split('-'); g = `${d}.${m}.${y}`; }
+    const lines = [
+      'Merhaba Motif Koltuk Yıkama, randevu almak istiyorum.',
+      `Ad: ${val('ad')}`,
+      val('semt') && `Semt: ${val('semt')}`,
+      `Yıkanacak: ${val('tur')}`,
+      g && `Tercih ettiğim gün: ${g}`,
+      val('not') && `Not: ${val('not')}`
+    ].filter(Boolean);
+    $('wa').href = 'https://wa.me/905366066588?text=' + encodeURIComponent(lines.join('\n'));
+    out.classList.add('on');
+  });
+  f.addEventListener('input', () => out.classList.remove('on'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
