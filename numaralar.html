@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van Önemli Numaralar – Motif Koltuk Yıkama</title>
+<meta name="description" content="Van için acil ve önemli telefon numaraları: 112 Acil, polis, jandarma, itfaiye, AFAD, arıza hatları, MHRS ve daha fazlası.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.big{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:#c62828;color:#fff;border-radius:20px;padding:24px 28px;text-decoration:none}
+.big b{font:900 64px/1 Montserrat,sans-serif}
+.big span{font-size:18px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.num{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--tint);border-radius:16px;padding:16px 18px;border:2px solid transparent}
+.num:hover{border-color:var(--blue)}
+.num b{font:900 28px/1 Montserrat,sans-serif;color:var(--blue);min-width:64px}
+.num span{font-weight:600}
+.num small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+h2{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<div class="ph"><div class="wrap">
+  <h1>Önemli numaralar</h1>
+  <p>Van'da ihtiyaç duyabileceğiniz acil durum, arıza ve kamu hizmeti hatları. Numaraya dokunarak doğrudan arayabilirsiniz.</p>
+</div></div>
+<section>
+  <div class="wrap">
+    <a class="big" href="tel:112"><b>112</b><span>Acil Çağrı Merkezi<br>Ambulans, polis, jandarma, itfaiye – tüm acil durumlar</span></a>
+    <h2 style="margin-top:36px">Acil durum ve güvenlik</h2>
+    <div class="nums" id="g1"></div>
+    <h2 style="margin-top:36px">Arıza hatları</h2>
+    <div class="nums" id="g2"></div>
+    <h2 style="margin-top:36px">Sağlık ve kamu hizmetleri</h2>
+    <div class="nums" id="g3"></div>
+    <p class="note" style="margin-top:24px">Kısa numaralar Türkiye genelinde geçerlidir ve Van'dan arandığında bölgedeki birime bağlanır. Hayati tehlike varsa her zaman önce 112'yi arayın.</p>
+  </div>
+</section>
+<div data-ad></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+{
+  const groups = {
+    g1: [['155', 'Polis İmdat', 'Şehir merkezinde güvenlik'], ['156', 'Jandarma', 'Köy ve kırsal alanlar'], ['110', 'İtfaiye', 'Yangın ve kurtarma'], ['122', 'AFAD', 'Afet ve acil durum'], ['177', 'Orman Yangını', 'Orman ve doğa yangınları'], ['158', 'Sahil Güvenlik', 'Göl ve su üstü acil durumlar'], ['114', 'Zehir Danışma', 'Zehirlenme durumunda']],
+    g2: [['186', 'Elektrik Arıza', 'Elektrik kesintisi ve arıza'], ['187', 'Doğalgaz Arıza', 'Gaz kokusu ve kaçak'], ['185', 'Su Arıza', 'Su kesintisi ve arıza'], ['153', 'Belediye (Alo 153)', 'Belediye hizmetleri, şikâyet ve talep']],
+    g3: [['182', 'MHRS', 'Hastane randevusu'], ['184', 'SABİM', 'Sağlık Bakanlığı iletişim'], ['183', 'Sosyal Destek', 'Aile, kadın, çocuk ve yaşlı desteği'], ['170', 'Alo 170', 'Çalışma hayatı ve SGK'], ['175', 'Tüketici Hattı', 'Tüketici hakları'], ['189', 'Gelir İdaresi', 'Vergi işlemleri']]
+  };
+  for (const [id, list] of Object.entries(groups))
+    document.getElementById(id).innerHTML = list.map(([n, t, d]) => `<a class="num" href="tel:${n}"><b>${n}</b><span>${t}<small>${d}</small></span></a>`).join('');
+}
+</script>
+</body>
+</html>

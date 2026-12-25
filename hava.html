@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van Hava Durumu – Motif Koltuk Yıkama</title>
+<meta name="description" content="Van için anlık hava durumu, saatlik ve 7 günlük tahmin.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.now{background:linear-gradient(160deg,#1f5fc4,#13285f);color:#fff;padding:40px 0 48px}
+.now .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.now .wrap{grid-template-columns:minmax(0,1fr)}}
+.temp{display:flex;align-items:center;gap:20px}
+.temp b{font:900 clamp(72px,12vw,120px)/1 Montserrat,sans-serif}
+.temp svg{width:110px;height:110px;flex:none}
+.desc{font-size:22px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats div{background:#ffffff1a;border-radius:14px;padding:14px 16px}
+.stats small{display:block;color:#cfe0ff;font-size:13px}
+.stats b{font:800 22px Montserrat,sans-serif}
+.hours{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.hours div{flex:none;width:84px;scroll-snap-align:start;background:var(--tint);border-radius:14px;padding:12px 8px;text-align:center}
+.hours svg{width:34px;height:34px;margin:4px auto}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:110px 44px minmax(0,1fr) 120px;align-items:center;gap:12px;background:var(--tint);border-radius:14px;padding:10px 16px}
+.day svg{width:36px;height:36px}
+.bar{height:8px;border-radius:4px;background:var(--line);position:relative}
+.bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#8fd3ff,#f6a04d)}
+.day .r{text-align:right;font-weight:600}
+@media(max-width:560px){.day{grid-template-columns:80px 36px minmax(0,1fr)}.day .bar{display:none}.day .r{text-align:right}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<div class="now">
+  <div class="wrap">
+    <div>
+      <p style="font-weight:600;color:#cfe0ff">Van · şu an</p>
+      <div class="temp"><span id="ico"></span><b id="t">--°</b></div>
+      <p class="desc" id="d">Yükleniyor…</p>
+      <p id="fl" style="color:#cfe0ff;margin-top:4px"></p>
+    </div>
+    <div class="stats">
+      <div><small>Nem</small><b id="hum">--</b></div>
+      <div><small>Rüzgâr</small><b id="wind">--</b></div>
+      <div><small>Gün doğumu</small><b id="sr">--</b></div>
+      <div><small>Gün batımı</small><b id="ss">--</b></div>
+    </div>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <h2>Önümüzdeki saatler</h2>
+    <div class="hours" id="hours" tabindex="0" aria-label="Saatlik tahmin"></div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>7 günlük tahmin</h2>
+    <div class="days" id="days"></div>
+    <p class="note" style="margin-top:14px">Veriler Open-Meteo'dan anlık alınır.</p>
+  </div>
+</section>
+<div data-ad></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+{
+  const W = { 0: ['Açık', 'sun'], 1: ['Az bulutlu', 'psun'], 2: ['Parçalı bulutlu', 'psun'], 3: ['Kapalı', 'cloud'], 45: ['Sisli', 'fog'], 48: ['Kırağılı sis', 'fog'], 51: ['Hafif çisenti', 'rain'], 53: ['Çisenti', 'rain'], 55: ['Yoğun çisenti', 'rain'], 56: ['Donan çisenti', 'rain'], 57: ['Donan çisenti', 'rain'], 61: ['Hafif yağmur', 'rain'], 63: ['Yağmur', 'rain'], 65: ['Kuvvetli yağmur', 'rain'], 66: ['Donan yağmur', 'rain'], 67: ['Donan yağmur', 'rain'], 71: ['Hafif kar', 'snow'], 73: ['Kar', 'snow'], 75: ['Yoğun kar', 'snow'], 77: ['Kar taneleri', 'snow'], 80: ['Sağanak', 'rain'], 81: ['Sağanak', 'rain'], 82: ['Kuvvetli sağanak', 'rain'], 85: ['Kar sağanağı', 'snow'], 86: ['Yoğun kar sağanağı', 'snow'], 95: ['Gök gürültülü fırtına', 'storm'], 96: ['Dolulu fırtına', 'storm'], 99: ['Dolulu fırtına', 'storm'] };
+  const P = {
+    sun: '<circle cx="24" cy="24" r="9" fill="#ffc531"/><g stroke="#ffc531" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g>',
+    psun: '<circle cx="18" cy="18" r="8" fill="#ffc531"/><path d="M15 38h20a7 7 0 0 0 0-14 10 10 0 0 0-19 3 6 6 0 0 0-1 11z" fill="#dfe8f5" stroke="#9fb3cf" stroke-width="1.5"/>',
+    cloud: '<path d="M12 36h24a8 8 0 0 0 0-16 11 11 0 0 0-21 3 7 7 0 0 0-3 13z" fill="#dfe8f5" stroke="#9fb3cf" stroke-width="1.5"/>',
+    fog: '<path d="M12 26h24a8 8 0 0 0 0-14 11 11 0 0 0-21 3 6 6 0 0 0-3 11z" fill="#dfe8f5" stroke="#9fb3cf" stroke-width="1.5"/><g stroke="#9fb3cf" stroke-width="3" stroke-linecap="round"><path d="M10 33h28M14 40h20"/></g>',
+    rain: '<path d="M12 28h24a8 8 0 0 0 0-16 11 11 0 0 0-21 3 7 7 0 0 0-3 13z" fill="#dfe8f5" stroke="#9fb3cf" stroke-width="1.5"/><g stroke="#3b8ef0" stroke-width="3" stroke-linecap="round"><path d="M17 33l-2 6M25 33l-2 6M33 33l-2 6"/></g>',
+    snow: '<path d="M12 28h24a8 8 0 0 0 0-16 11 11 0 0 0-21 3 7 7 0 0 0-3 13z" fill="#dfe8f5" stroke="#9fb3cf" stroke-width="1.5"/><g fill="#8fc6ff"><circle cx="16" cy="36" r="2.5"/><circle cx="24" cy="40" r="2.5"/><circle cx="32" cy="36" r="2.5"/></g>',
+    storm: '<path d="M12 28h24a8 8 0 0 0 0-16 11 11 0 0 0-21 3 7 7 0 0 0-3 13z" fill="#c9d4e4" stroke="#8193ad" stroke-width="1.5"/><path d="M25 29l-6 9h5l-3 7 8-10h-5l3-6z" fill="#ffc531"/>'
+  };
+  const icon = c => `<svg viewBox="0 0 48 48" role="img" aria-label="${(W[c] || ['?'])[0]}">${P[(W[c] || [, 'cloud'])[1]]}</svg>`;
+  const $ = id => document.getElementById(id);
+  const hm = s => s.slice(11, 16);
+  const dayName = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'short' }); };
+  const u = 'https://api.open-meteo.com/v1/forecast?latitude=38.5012&longitude=43.373&timezone=Europe%2FIstanbul&forecast_days=7' +
+    '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+    '&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset';
+  fetch(u).then(r => r.json()).then(d => {
+    const c = d.current;
+    $('t').textContent = Math.round(c.temperature_2m) + '°';
+    $('ico').innerHTML = icon(c.weather_code);
+    $('d').textContent = (W[c.weather_code] || ['—'])[0];
+    $('fl').textContent = 'Hissedilen ' + Math.round(c.apparent_temperature) + '°';
+    $('hum').textContent = '%' + c.relative_humidity_2m;
+    $('wind').textContent = Math.round(c.wind_speed_10m) + ' km/s';
+    $('sr').textContent = hm(d.daily.sunrise[0]);
+    $('ss').textContent = hm(d.daily.sunset[0]);
+    const start = d.hourly.time.findIndex(t => t >= c.time.slice(0, 13));
+    const hs = d.hourly.time.slice(Math.max(start, 0), Math.max(start, 0) + 24);
+    $('hours').innerHTML = hs.map((t, k) => { const i = Math.max(start, 0) + k; return `<div><small>${k ? hm(t) : 'Şimdi'}</small>${icon(d.hourly.weather_code[i])}<b>${Math.round(d.hourly.temperature_2m[i])}°</b><br><small class="muted">%${d.hourly.precipitation_probability[i] ?? 0}</small></div>`; }).join('');
+    const lo = Math.min(...d.daily.temperature_2m_min), hi = Math.max(...d.daily.temperature_2m_max), span = (hi - lo) || 1;
+    $('days').innerHTML = d.daily.time.map((t, i) => {
+      const a = d.daily.temperature_2m_min[i], b = d.daily.temperature_2m_max[i];
+      return `<div class="day"><span>${i ? dayName(t) : 'Bugün'}</span>${icon(d.daily.weather_code[i])}<span class="bar" title="${(W[d.daily.weather_code[i]] || ['—'])[0]}"><i style="left:${(a - lo) / span * 100}%;right:${100 - (b - lo) / span * 100}%"></i></span><span class="r">${Math.round(a)}° / ${Math.round(b)}° <small class="muted">· %${d.daily.precipitation_probability_max[i] ?? 0}</small></span></div>`;
+    }).join('');
+  }).catch(() => { $('d').textContent = 'Hava durumu şu an alınamadı.'; });
+}
+</script>
+</body>
+</html>

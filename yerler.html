@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van'ın Önemli Yerleri ve Eski Van – Motif Koltuk Yıkama</title>
+<meta name="description" content="Van'da gezilecek önemli yerler: Van Kalesi, Akdamar Adası, Hoşap Kalesi, Muradiye Şelalesi, Çavuştepe ve eski Van fotoğrafları.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.place{background:var(--tint);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.place .im{aspect-ratio:16/10;background:linear-gradient(135deg,#1f5fc4,#13285f)}
+.place .im img{width:100%;height:100%;object-fit:cover}
+.place .tx{padding:18px 20px 20px;display:grid;gap:6px}
+.place h3{font-size:19px}
+.place .where{font-size:13px;font-weight:600;color:var(--blue)}
+.place p{color:var(--soft)}
+.gal{columns:3 260px;column-gap:14px}
+.gal figure{break-inside:avoid;margin:0 0 14px;background:var(--bg);border-radius:14px;overflow:hidden}
+.gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gal img{width:100%;height:auto}
+.gal figcaption{font-size:12px;color:var(--soft);padding:8px 10px}
+.gal figcaption a{color:inherit}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1100px)}
+dialog::backdrop{background:#000d}
+dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:10px}
+dialog p{color:#fff;text-align:center;font-size:14px;margin-top:8px}
+dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0f1b3d;font-size:24px;cursor:pointer}
+#st{padding:12px 0}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<div class="ph"><div class="wrap">
+  <h1>Van'ın önemli yerleri</h1>
+  <p>Urartu kalelerinden göl adalarına, şelalelerden dağlara Van'da mutlaka görmeniz gereken yerler. Sayfanın altında eski Van'dan fotoğraflar sizi bekliyor.</p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="places" id="places"></div>
+  </div>
+</section>
+<div data-ad></div>
+
+<section class="alt" id="eski-van">
+  <div class="wrap">
+    <h2>Eski Van'dan görüntüler</h2>
+    <p class="lead">Van Kalesi'nin eteklerindeki tarihi Eski Van şehrinden ve geçmişten kareler. Fotoğraflar Wikimedia Commons'tan, serbest lisanslarıyla gösterilir; büyütmek için dokunun.</p>
+    <p id="st" class="note">Fotoğraflar yükleniyor…</p>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+<dialog id="dlg" aria-label="Büyük fotoğraf"><button class="x" type="button" id="dx" aria-label="Kapat">×</button><img id="di" src="" alt=""><p id="dc"></p></dialog>
+</main>
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+{
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const places = [
+    ['Van Kalesi', 'Tuşba', 'Urartu Kralı I. Sarduri döneminde (MÖ 9. yüzyıl) yapılan kale, Urartu başkenti Tuşpa\'nın kalbidir. Gün batımında göl manzarası eşsizdir.'],
+    ['Akdamar Adası', 'Gevaş', 'Van Gölü\'nün en ünlü adası. 10. yüzyıldan kalma taş kabartmalı Akdamar Kilisesi\'ne Gevaş iskelesinden teknelerle ulaşılır.'],
+    ['Hoşap Kalesi', 'Gürpınar', 'Van–Hakkari yolu üzerinde, kayalık bir tepeye kurulmuş görkemli Osmanlı dönemi kalesi ve yanındaki tarihi taş köprü.'],
+    ['Muradiye Şelalesi', 'Muradiye', 'Bendimahi Çayı üzerinde, asma köprüsüyle ünlü şelale. Yaz aylarında piknik ve fotoğraf için en sevilen duraklardan.'],
+    ['Çavuştepe Kalesi', 'Gürpınar', 'Urartu Kralı II. Sarduri\'nin yaptırdığı kale; tapınak kalıntıları ve yazıtlarıyla açık hava müzesi gibidir.'],
+    ['Van Gölü', 'Van', 'Türkiye\'nin en büyük ve dünyanın en büyük sodalı göllerinden biri. Edremit ve Tuşba sahilleri yürüyüş için idealdir.'],
+    ['Erek Dağı', 'Tuşba / İpekyolu', 'Şehrin hemen doğusunda yükselen dağ; kışın kayak, yazın doğa yürüyüşü için tercih edilir.'],
+    ['Süphan Dağı', 'Erciş / Adilcevaz yönü', 'Van Gölü\'nün kuzeyinde yükselen sönmüş volkan; zirvesinden gölün tamamı görülebilir.'],
+    ['Edremit, Van', 'Edremit', 'Göl kıyısındaki sahil şeridi, çay bahçeleri ve gün batımı manzarasıyla şehrin nefes aldığı ilçe.']
+  ];
+  const label = t => t.replace(', Van', '');
+  document.getElementById('places').innerHTML = places.map(([t, w, d], i) => `
+    <article class="place"><div class="im"><img id="pl${i}" src="" alt="${esc(label(t))}" loading="lazy"></div>
+    <div class="tx"><span class="where">${esc(w)}</span><h3>${esc(label(t))}</h3><p>${esc(d)}</p>
+    <a class="note" href="https://tr.wikipedia.org/wiki/${encodeURIComponent(t)}" target="_blank" rel="noopener">Vikipedi'de oku · görsel kaynağı</a></div></article>`).join('');
+  fetch('https://tr.wikipedia.org/w/api.php?origin=*&format=json&action=query&prop=pageimages&piprop=thumbnail&pithumbsize=800&titles=' + encodeURIComponent(places.map(p => p[0]).join('|')))
+    .then(r => r.json()).then(d => {
+      const by = {};
+      Object.values(d.query.pages).forEach(p => { if (p.thumbnail) by[p.title] = p.thumbnail.source; });
+      places.forEach(([t], i) => { if (by[t]) document.getElementById('pl' + i).src = by[t]; });
+    }).catch(() => {});
+
+  // Eski Van galerisi: Wikimedia Commons kategorilerinden canlı
+  const strip = s => String(s || '').replace(/<[^>]+>/g, '').trim();
+  const api = p => 'https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=700&' + p;
+  const reqs = [
+    api('titles=' + encodeURIComponent('File:Van 1867.jpg')),
+    api('generator=categorymembers&gcmtype=file&gcmlimit=30&gcmtitle=' + encodeURIComponent('Category:Eski Van views from fortress hill')),
+    api('generator=categorymembers&gcmtype=file&gcmlimit=30&gcmtitle=' + encodeURIComponent('Category:Eski Van')),
+    api('generator=categorymembers&gcmtype=file&gcmlimit=20&gcmtitle=' + encodeURIComponent('Category:Van Fortress seen from Eski Van'))
+  ];
+  const st = document.getElementById('st'), gal = document.getElementById('gal');
+  Promise.all(reqs.map(u => fetch(u).then(r => r.json()).catch(() => ({}))))
+    .then(rs => {
+      const seen = new Set(), items = [];
+      rs.forEach(d => Object.values(d?.query?.pages || {}).forEach(p => {
+        const ii = p.imageinfo?.[0];
+        if (!ii || !ii.thumburl || seen.has(p.title) || !/\.(jpe?g|png)$/i.test(p.title)) return;
+        seen.add(p.title);
+        const m = ii.extmetadata || {};
+        items.push({ src: ii.thumburl, page: ii.descriptionurl, name: p.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' '), lic: strip(m.LicenseShortName?.value), who: strip(m.Artist?.value).slice(0, 60), date: strip(m.DateTimeOriginal?.value).slice(0, 20) });
+      }));
+      if (!items.length) { st.textContent = 'Fotoğraflar şu an yüklenemedi. Biraz sonra tekrar deneyin.'; return; }
+      st.textContent = items.length + ' fotoğraf';
+      gal.innerHTML = items.map((it, i) => `<figure><button type="button" data-i="${i}"><img src="${esc(it.src)}" alt="${esc(it.name)}" loading="lazy"></button>
+        <figcaption>${esc(it.name)}${it.date ? ' · ' + esc(it.date) : ''}<br>${esc(it.who || 'Wikimedia Commons')} · ${esc(it.lic)} · <a href="${esc(it.page)}" target="_blank" rel="noopener">kaynak</a></figcaption></figure>`).join('');
+      const dlg = document.getElementById('dlg');
+      gal.addEventListener('click', e => {
+        const b = e.target.closest('button[data-i]'); if (!b) return;
+        const it = items[+b.dataset.i];
+        document.getElementById('di').src = it.src.replace(/\/\d+px-/, '/1280px-');
+        document.getElementById('di').alt = it.name;
+        document.getElementById('dc').textContent = it.name + (it.who ? ' – ' + it.who : '') + ' (' + it.lic + ')';
+        dlg.showModal?.();
+      });
+      document.getElementById('dx').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    });
+}
+</script>
+</body>
+</html>

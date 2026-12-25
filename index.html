@@ -9,12 +9,13 @@
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1430);--ink:light-dark(#0f1b3d,#eaf0fb);--soft:light-dark(#46557a,#a9b7d6);--navy:#13285f;--blue:#1f5fc4;--sky:#8fd3ff;--tint:light-dark(#eef4fd,#111f45);--line:light-dark(#d6e1f3,#24366a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
+html{scroll-padding-top:124px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.08;margin:0}
 h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:12px}
@@ -22,16 +23,6 @@ p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;box-shadow:0 2px 12px #0003}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo img{width:48px;height:48px;border-radius:50%;background:#fff}
-.logo b{font:900 22px Montserrat,sans-serif;letter-spacing:1px}
-.logo small{display:block;font-size:11px;letter-spacing:3px;color:#c9d8f5;line-height:1}
-nav{display:flex;gap:2px;flex-wrap:wrap}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:#d7e2f7}
-nav a:hover{background:#ffffff1a;color:#fff}
-@media(max-width:1000px){nav{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:Inter,sans-serif}
 .btn svg{flex:none}
 .b1{background:var(--sky);color:#0a1a44}.b1:hover{background:#b5e3ff}
@@ -104,25 +95,7 @@ footer a{color:#fff;font-weight:600}
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Motif Koltuk Yıkama, başa dön">
-      <img src="img/logo.jpg" alt="" width="48" height="48">
-      <span><b>MOTİF</b><small>KOLTUK YIKAMA</small></span>
-    </a>
-    <nav aria-label="Bölümler">
-      <a href="#hizmetler">Hizmetler</a>
-      <a href="#galeri">Galeri</a>
-      <a href="#nasil">Nasıl çalışır</a>
-      <a href="#randevu">Randevu</a>
-      <a href="#sss">Sorular</a>
-    </nav>
-    <a class="btn b1" href="tel:+905366066588">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
-      0 536 606 65 88
-    </a>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <main id="top">
 <div class="hero">
@@ -231,6 +204,24 @@ footer a{color:#fff;font-weight:600}
   </div>
 </section>
 
+<section id="rehber" class="alt">
+  <div class="wrap">
+    <h2>Van rehberi</h2>
+    <p class="lead">Van'da yaşayanlar ve ziyaret edenler için faydalı sayfalar.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+      <a class="card" style="text-decoration:none" href="van.html"><h3>Van tanıtımı</h3><p>Van Gölü, Van kedisi, kahvaltı ve ilçeler.</p></a>
+      <a class="card" style="text-decoration:none" href="yerler.html"><h3>Önemli yerler ve eski Van</h3><p>Kaleler, adalar, şelaleler ve eski Van fotoğrafları.</p></a>
+      <a class="card" style="text-decoration:none" href="numaralar.html"><h3>Önemli numaralar</h3><p>Acil durum, arıza ve kamu hizmeti hatları.</p></a>
+      <a class="card" style="text-decoration:none" href="hava.html"><h3>Hava durumu</h3><p>Anlık, saatlik ve 7 günlük Van tahmini.</p></a>
+      <a class="card" style="text-decoration:none" href="namaz.html"><h3>Namaz vakitleri ve pusula</h3><p>Takvim, vakitler, kalan süre ve kıble yönü.</p></a>
+      <a class="card" style="text-decoration:none" href="kuran.html"><h3>Kur'an-ı Kerim</h3><p>Sesli dinleyin, okunan ayet takip edilsin.</p></a>
+      <a class="card" style="text-decoration:none" href="esnaf.html"><h3>Esnaf rehberi</h3><p>Van işletmeleri; işletmenizi ücretsiz ekleyin.</p></a>
+      <a class="card" style="text-decoration:none" href="esnaf.html#reklam"><h3>Reklam verin</h3><p>İşletmenizi sitemizde tanıtın.</p></a>
+    </div>
+  </div>
+</section>
+<div data-ad></div>
+
 <section id="sss">
   <div class="wrap">
     <h2>Sık sorulan sorular</h2>
@@ -263,6 +254,7 @@ footer a{color:#fff;font-weight:600}
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
 </a>
 
+<script src="js/site.js"></script>
 <script>
 {
   const ic = {
