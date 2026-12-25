@@ -115,7 +115,7 @@
       $('meta').textContent = `${ar.name} · ${ar.numberOfAyahs} ayet · ${ar.revelationType === 'Meccan' ? 'Mekkî' : 'Medenî'}`;
       $('bism').hidden = n === 1 || n === 9;
       ayahs = ar.ayahs.map((a, i) => {
-        let t = a.text;
+        let t = a.text.replace(/^\uFEFF/, '');
         if (i === 0 && n !== 1 && t.startsWith('بِسْمِ')) t = t.replace(/^\S+\s+\S+\s+\S+\s+\S+\s*/, '');
         return { no: a.numberInSurah, ar: t, tr: tr.ayahs[i].text, audio: au.ayahs[i].audio };
       });
@@ -145,6 +145,7 @@
   $('sure').innerHTML = list.map(s => `<option value="${s.n}">${s.n}. ${s.tr}</option>`).join('');
   const pos = (store.get('kuran-pos') || '1:0').split(':').map(Number);
   const fromHash = /^#(\d{1,3})$/.exec(location.hash);
+  addEventListener('hashchange', () => { const h = /^#(\d{1,3})$/.exec(location.hash); if (h) load(Math.min(114, Math.max(1, +h[1]))); });
   load(fromHash ? Math.min(114, Math.max(1, +fromHash[1])) : (pos[0] || 1), fromHash ? 0 : (pos[1] || 0));
 }
 </script>

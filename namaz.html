@@ -128,9 +128,9 @@
     $('hdate').textContent = hijri(t.date.hijri);
     $('times').innerHTML = names.map(([tr, k]) => `<div><small>${tr}</small><b>${clean(today[k])}</b></div>`).join('');
     if (days[d]) tomorrowFajr = clean(days[d].timings.Fajr);
-    $('cal').innerHTML = days.map((x, i) => `<tr class="${i === d - 1 ? 'today' : ''}"><td>${i + 1}</td><td>${+x.date.hijri.day} ${ay[x.date.hijri.month.number - 1].slice(0, 4)}.</td>${names.map(([, k]) => `<td>${clean(x.timings[k])}</td>`).join('')}</tr>`).join('');
+    $('cal').innerHTML = days.map((x, i) => `<tr class="${i === d - 1 ? 'today' : ''}"><td>${i + 1}</td><td>${+x.date.hijri.day} ${ay[x.date.hijri.month.number - 1]}</td>${names.map(([, k]) => `<td>${clean(x.timings[k])}</td>`).join('')}</tr>`).join('');
     tick(); setInterval(tick, 1000);
-    document.querySelector('.cal tr.today')?.scrollIntoView({ block: 'nearest' });
+    { const row = document.querySelector('.cal tr.today'), box = document.querySelector('.scroll'); if (row && box) box.scrollTop = row.offsetTop - 44; }
   }).catch(() => { $('hdate').textContent = 'Vakitler şu an alınamadı.'; });
 
   // Kıble yönü (büyük daire hesabı)
