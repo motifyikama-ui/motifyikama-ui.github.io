@@ -21,7 +21,8 @@
     ['namaz.html', 'Takvim & Namaz & Pusula'],
     ['kuran.html', "Kur'an-ı Kerim"],
     ['esnaf.html', 'Esnaf Rehberi'],
-    ['esnaf.html#reklam', 'Reklam Ver']
+    ['esnaf.html#reklam', 'Reklam Ver'],
+    ['uygulama.html', 'Uygulamayı İndir']
   ];
   const here = (location.pathname.split('/').pop() || 'index.html');
   const h = document.getElementById('site-header');
