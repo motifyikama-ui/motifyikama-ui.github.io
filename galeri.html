@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yaptığımız İşler – Motif Koltuk Yıkama</title>
+<meta name="description" content="Motif Koltuk Yıkama'nın Van'da yaptığı koltuk, yatak ve araç koltuğu yıkama işlerinden önce/sonra fotoğrafları ve videoları.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.it{position:relative;border-radius:16px;overflow:hidden;background:var(--tint);aspect-ratio:1}
+.it button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.it img,.it video{width:100%;height:100%;object-fit:cover;display:block;background:#0a1430}
+.it .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,#000b);color:#fff;font-size:14px;font-weight:600;pointer-events:none}
+.it .cap small{display:block;font-weight:400;opacity:.85}
+.it .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.it .play span{width:64px;height:64px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.empty{background:var(--tint);border:2px dashed var(--line);border-radius:18px;padding:32px;text-align:center;display:grid;gap:10px;justify-items:center}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);width:100%}
+dialog::backdrop{background:#000e}
+dialog .box{position:relative;display:grid;gap:8px;justify-items:center}
+dialog img,dialog video{max-height:82vh;max-width:100%;border-radius:10px;background:#000}
+dialog p{color:#fff;text-align:center}
+dialog .x,dialog .nv{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0f1b3d;font-size:22px;cursor:pointer;z-index:2}
+dialog .x{top:8px;right:8px}
+dialog .pv{left:8px;top:45%}dialog .nx{right:8px;top:45%}
+.more{text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<div class="ph"><div class="wrap">
+  <h1>Yaptığımız işler</h1>
+  <p>Van'da yıkadığımız koltuk, yatak ve araç koltuklarından önce/sonra fotoğrafları ve videoları. Sonuçları kendi gözünüzle görün.</p>
+</div></div>
+<section>
+  <div class="wrap">
+    <div class="filters" id="flt" role="group" aria-label="Filtre">
+      <button type="button" aria-pressed="true" data-f="all">Tümü</button>
+      <button type="button" aria-pressed="false" data-f="img">Fotoğraflar</button>
+      <button type="button" aria-pressed="false" data-f="vid">Videolar</button>
+    </div>
+    <p class="note" id="st">Yükleniyor…</p>
+    <div class="g" id="g"></div>
+    <div class="more"><button class="btn b3" type="button" id="more" hidden>Daha fazla göster</button></div>
+    <p style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn b2" href="tel:+905366066588">Siz de randevu alın: 0 536 606 65 88</a>
+      <a class="btn b3" href="https://www.instagram.com/motif.koltuk.yikama/" target="_blank" rel="noopener">Instagram'da daha fazlası</a>
+    </p>
+  </div>
+</section>
+<dialog id="dlg" aria-label="Büyük görünüm"><div class="box">
+  <button class="x" type="button" id="dx" aria-label="Kapat">×</button>
+  <button class="nv pv" type="button" id="dp" aria-label="Önceki">‹</button>
+  <button class="nv nx" type="button" id="dn" aria-label="Sonraki">›</button>
+  <div id="dm"></div><p id="dc"></p>
+</div></dialog>
+<div data-ad></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+{
+  // Galeri, "galeri" klasörüne yüklenen dosyalardan kendiliğinden oluşur.
+  const REPO = 'motifyikama-ui/motifyikama-ui.github.io', DIR = 'galeri';
+  const IMG = /\.(jpe?g|png|webp|gif)$/i, VID = /\.(mp4|webm|mov|m4v)$/i;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  // Dosya adı: 2026-12-25 Edremit kose koltuk sonra.jpg → tarih + başlık
+  const parse = name => {
+    const base = name.replace(/\.[^.]+$/, '');
+    const m = /^(\d{4})[-_.](\d{2})[-_.](\d{2})[\s_-]*(.*)$/.exec(base);
+    const title = (m ? m[4] : base).replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return { title: title ? title[0].toLocaleUpperCase('tr') + title.slice(1) : 'Motif Koltuk Yıkama', date: m ? `${+m[3]} ${aylar[+m[2] - 1]} ${m[1]}` : '', key: m ? m[1] + m[2] + m[3] : '00000000' };
+  };
+  let all = [], shown = [], filter = 'all', limit = 24;
+  const render = () => {
+    shown = all.filter(x => filter === 'all' || x.type === filter);
+    if (!all.length) {
+      $('g').innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Galerimiz çok yakında dolacak</b><p class="muted">Yaptığımız işlerin fotoğraf ve videolarını burada paylaşacağız. O zamana kadar Instagram'dan takip edin.</p><a class="btn b1" href="https://www.instagram.com/motif.koltuk.yikama/" target="_blank" rel="noopener">@motif.koltuk.yikama</a></div>`;
+      $('more').hidden = true; return;
+    }
+    $('g').innerHTML = shown.slice(0, limit).map((x, i) => `<figure class="it" style="margin:0"><button type="button" data-i="${i}" aria-label="${esc(x.title)} – büyüt">${x.type === 'img'
+      ? `<img src="${esc(x.url)}" alt="${esc(x.title)}" loading="lazy">`
+      : `<video src="${esc(x.url)}#t=0.5" preload="metadata" muted playsinline></video><span class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span>`}
+      <figcaption class="cap">${esc(x.title)}${x.date ? `<small>${esc(x.date)}</small>` : ''}</figcaption></button></figure>`).join('');
+    $('more').hidden = shown.length <= limit;
+  };
+  const show = list => {
+    all = list.filter(f => IMG.test(f.name) || VID.test(f.name)).map(f => ({ ...parse(f.name), url: DIR + '/' + encodeURIComponent(f.name), type: IMG.test(f.name) ? 'img' : 'vid', name: f.name }))
+      .sort((a, b) => b.key.localeCompare(a.key) || b.name.localeCompare(a.name, 'tr'));
+    const ni = all.filter(x => x.type === 'img').length, nv = all.length - ni;
+    $('st').textContent = all.length ? `${ni} fotoğraf · ${nv} video` : '';
+    render();
+  };
+  const cacheKey = 'galeri-v1';
+  let cached = null;
+  try { const c = JSON.parse(sessionStorage.getItem(cacheKey)); if (c && Date.now() - c.t < 5 * 60e3) cached = c.d; } catch {}
+  if (cached) show(cached);
+  else fetch(`https://api.github.com/repos/${REPO}/contents/${DIR}?ref=main`, { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { const list = d.filter(f => f.type === 'file').map(f => ({ name: f.name })); try { sessionStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), d: list })); } catch {} show(list); })
+    .catch(() => { $('st').textContent = 'Galeri şu an yüklenemedi, birkaç dakika sonra tekrar deneyin.'; });
+
+  $('flt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; limit = 24; $('flt').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+  $('more').addEventListener('click', () => { limit += 24; render(); });
+
+  const dlg = $('dlg'); let cur = 0;
+  const open = i => {
+    cur = (i + shown.length) % shown.length; const x = shown[cur];
+    $('dm').innerHTML = x.type === 'img' ? `<img src="${esc(x.url)}" alt="${esc(x.title)}">` : `<video src="${esc(x.url)}" controls autoplay playsinline></video>`;
+    $('dc').textContent = x.title + (x.date ? ' · ' + x.date : '');
+    if (!dlg.open) dlg.showModal?.();
+  };
+  $('g').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) open(+b.dataset.i); });
+  $('dx').addEventListener('click', () => dlg.close());
+  $('dp').addEventListener('click', () => open(cur - 1));
+  $('dn').addEventListener('click', () => open(cur + 1));
+  dlg.addEventListener('close', () => { $('dm').innerHTML = ''; });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
+}
+</script>
+</body>
+</html>

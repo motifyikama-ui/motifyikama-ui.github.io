@@ -14,6 +14,7 @@
   const svg = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[k]}</svg>`;
   const pages = [
     ['index.html', 'Ana Sayfa'],
+    ['galeri.html', 'Yaptığımız İşler'],
     ['van.html', 'Van Tanıtımı'],
     ['yerler.html', 'Önemli Yerler & Eski Van'],
     ['numaralar.html', 'Önemli Numaralar'],
